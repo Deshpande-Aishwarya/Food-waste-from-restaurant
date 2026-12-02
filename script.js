@@ -6,29 +6,38 @@ let records = JSON.parse(
     localStorage.getItem("foodSaverRecords") || "[]"
 );
 
+// Set today's date
 document.getElementById("date").value =
     new Date().toLocaleDateString("en-CA");
 
-const chart = new Chart(
-    document.getElementById("wasteChart"), {
+// Create Waste Analysis Chart
+const ctx = document.getElementById("wasteChart");
+
+const chart = new Chart(ctx, {
     type: "doughnut",
+
     data: {
         labels: ["Donated", "Composted", "Biogas", "Landfill"],
+
         datasets: [{
             data: [0, 0, 0, 0],
+
             backgroundColor: [
                 "#6366f1",
                 "#22c55e",
                 "#38bdf8",
                 "#ef4444"
             ],
+
             borderWidth: 3,
             borderColor: "#ffffff"
         }]
     },
+
     options: {
         responsive: true,
         maintainAspectRatio: false,
+
         plugins: {
             legend: {
                 position: "bottom"
@@ -37,6 +46,7 @@ const chart = new Chart(
     }
 });
 
+// Add food waste record
 form.addEventListener("submit", function(event) {
 
     event.preventDefault();
@@ -54,11 +64,13 @@ form.addEventListener("submit", function(event) {
     if (!record.food || !record.date ||
         !Number.isFinite(record.quantity) ||
         record.quantity <= 0) {
+
         alert("Please enter valid details.");
         return;
     }
 
     records.push(record);
+
     saveRecords();
 
     form.reset();
@@ -67,6 +79,7 @@ form.addEventListener("submit", function(event) {
         new Date().toLocaleDateString("en-CA");
 });
 
+// Save records
 function saveRecords() {
 
     localStorage.setItem(
@@ -77,9 +90,10 @@ function saveRecords() {
     updateDashboard();
 }
 
+// Update dashboard and chart
 function updateDashboard() {
 
-    const totals = {
+    let totals = {
         Donated: 0,
         Composted: 0,
         Biogas: 0,
@@ -89,10 +103,15 @@ function updateDashboard() {
     let total = 0;
 
     records.forEach(record => {
+
         total += record.quantity;
-        totals[record.method] += record.quantity;
+
+        if (totals[record.method] !== undefined) {
+            totals[record.method] += record.quantity;
+        }
     });
 
+    // Update dashboard cards
     document.getElementById("totalWaste").textContent =
         total.toFixed(2) + " kg";
 
@@ -105,6 +124,7 @@ function updateDashboard() {
     document.getElementById("totalLandfill").textContent =
         totals.Landfill.toFixed(2) + " kg";
 
+    // Update doughnut chart
     chart.data.datasets[0].data = [
         totals.Donated,
         totals.Composted,
@@ -114,6 +134,7 @@ function updateDashboard() {
 
     chart.update();
 
+    // Display food waste records
     table.innerHTML = "";
 
     records.slice().reverse().forEach(record => {
@@ -129,18 +150,20 @@ function updateDashboard() {
         ].forEach(value => {
 
             const cell = document.createElement("td");
-            cell.textContent = value;
-            row.appendChild(cell);
 
+            cell.textContent = value;
+
+            row.appendChild(cell);
         });
 
         const actionCell = document.createElement("td");
+
         const deleteButton = document.createElement("button");
 
         deleteButton.textContent = "Delete";
         deleteButton.className = "delete-btn";
 
-        deleteButton.addEventListener("click", () => {
+        deleteButton.addEventListener("click", function() {
 
             if (confirm("Delete this record?")) {
 
@@ -153,10 +176,12 @@ function updateDashboard() {
         });
 
         actionCell.appendChild(deleteButton);
-        row.appendChild(actionCell);
-        table.appendChild(row);
 
+        row.appendChild(actionCell);
+
+        table.appendChild(row);
     });
 }
 
+// Display saved records when page loads
 updateDashboard();
