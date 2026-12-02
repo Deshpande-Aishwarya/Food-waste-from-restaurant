@@ -1,1 +1,137 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodSaver Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header>
+    <h1>🌎 FoodSaver</h1>
+    <p>Smart Restaurant Food Waste Management System | EVS Project</p>
+</header>
+
+<div class="container">
+
+    <h2>📊 Dashboard Overview</h2>
+
+    <section class="stats">
+
+        <div class="card">
+            <p>🍽️ Total Food Waste</p>
+            <h2 id="totalWaste">0 kg</h2>
+        </div>
+
+        <div class="card">
+            <p>❤️ Food Donated</p>
+            <h2 id="totalDonated">0 kg</h2>
+        </div>
+
+        <div class="card">
+            <p>🌱 Composted</p>
+            <h2 id="totalComposted">0 kg</h2>
+        </div>
+
+        <div class="card">
+            <p>🗑️ Sent to Landfill</p>
+            <h2 id="totalLandfill">0 kg</h2>
+        </div>
+
+    </section>
+
+    <div class="main-grid">
+
+        <section class="card">
+            <h2>➕ Add Food Waste</h2>
+
+            <form id="wasteForm">
+
+                <label>Food Name</label>
+                <input type="text" id="foodName"
+                placeholder="Example: Cooked rice" required>
+
+                <label>Food Category</label>
+                <select id="category" required>
+                    <option value="">Select category</option>
+                    <option>Vegetables</option>
+                    <option>Cooked Food</option>
+                    <option>Fruits</option>
+                    <option>Dairy Products</option>
+                    <option>Bakery</option>
+                    <option>Other</option>
+                </select>
+
+                <label>Quantity (kg)</label>
+                <input type="number" id="quantity"
+                min="0.01" step="0.01"
+                placeholder="Enter quantity" required>
+
+                <label>Management Method</label>
+                <select id="method" required>
+                    <option value="">Select method</option>
+                    <option value="Donated">Donated</option>
+                    <option value="Composted">Composted</option>
+                    <option value="Biogas">Biogas</option>
+                    <option value="Landfill">Landfill / Disposal</option>
+                </select>
+
+                <label>Date</label>
+                <input type="date" id="date" required>
+
+                <label>Notes</label>
+                <textarea id="notes"
+                placeholder="Additional details"></textarea>
+
+                <button type="submit">Save Food Waste</button>
+
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>📈 Waste Analysis</h2>
+            <div class="chart-container">
+                <canvas id="wasteChart"></canvas>
+            </div>
+        </section>
+
+    </div>
+
+    <section class="card">
+        <h2>📋 Food Waste Records</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Food</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Method</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="wasteTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>FoodSaver – Reduce Food Waste, Save Our Planet 🌍</p>
+    <p>Environmental Studies Project</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
